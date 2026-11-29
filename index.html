@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星穹算力 · 边缘智能云</title>
+<style>
+:root{--bg:#05070f;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--txt:#e8edf7;--muted:#8b9ab5;--cy:#22d3ee;--vi:#8b5cf6;--gr:#4ade80;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 95% 65% at 50% 0%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 95% 65% at 50% 0%,#000 25%,transparent 78%)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(620px 420px at 12% -6%,rgba(139,92,246,.30),transparent 70%),radial-gradient(760px 520px at 88% 2%,rgba(34,211,238,.22),transparent 72%),radial-gradient(500px 400px at 50% 100%,rgba(74,222,128,.10),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(5,7,15,.62);border-bottom:1px solid var(--line)}
+.nv{display:flex;align-items:center;gap:28px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px;font-size:16px}
+.mark{width:20px;height:20px;border-radius:7px;background:linear-gradient(135deg,var(--cy),var(--vi));box-shadow:0 0 18px rgba(34,211,238,.55)}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--muted)}
+.links a{transition:color .25s}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-size:14.5px;font-weight:600;background:linear-gradient(135deg,var(--cy),var(--vi));color:#05070f;box-shadow:0 10px 30px -10px rgba(34,211,238,.8);transition:transform .25s,box-shadow .25s;border:0}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(139,92,246,.9)}
+.btn.sm{padding:9px 18px;font-size:13.5px;margin-left:8px}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none;font-weight:500}
+.btn.ghost:hover{border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.07);box-shadow:0 0 24px -8px rgba(34,211,238,.6)}
+.hero{padding:96px 0 64px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;color:#c3cee2}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(34px,6.2vw,64px);line-height:1.14;letter-spacing:-.025em;margin:26px 0 0;font-weight:800}
+.grad{background:linear-gradient(100deg,#7dd3fc,#a78bfa 52%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:620px;margin:22px auto 0;color:var(--muted);font-size:16.5px}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:70px;border-top:1px solid var(--line);padding-top:34px}
+.stat b{display:block;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.02em;background:linear-gradient(135deg,#fff,#93a5c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:78px 0}
+.head{max-width:600px;margin-bottom:44px}
+.eyebrow{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cy);font-weight:700}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:12px 0 14px;font-weight:800}
+.head p{color:var(--muted);margin:0;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;padding:26px 22px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:transform .35s cubic-bezier(.2,.7,.3,1),border-color .35s,box-shadow .35s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.8),transparent);opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.35);box-shadow:0 24px 50px -24px rgba(34,211,238,.45)}
+.card:hover::before{opacity:1}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.22);margin-bottom:16px}
+.card h3{font-size:16.5px;margin:0 0 8px;font-weight:700}
+.card p{margin:0;font-size:13.8px;color:var(--muted);line-height:1.7}
+.arch{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.arch ul{list-style:none;padding:0;margin:26px 0 0}
+.arch li{display:flex;gap:12px;padding:11px 0;font-size:14.6px;color:#c6d1e4;border-bottom:1px dashed rgba(255,255,255,.07)}
+.arch li b{color:var(--cy);flex:0 0 auto;font-weight:700}
+.term{border-radius:var(--r);border:1px solid var(--line);background:rgba(9,13,24,.9);box-shadow:0 40px 80px -40px rgba(34,211,238,.5),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+.bar span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+.bar em{margin-left:8px;font-style:normal;font-size:12.5px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+pre{margin:0;padding:22px 20px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:2;overflow-x:auto;color:#b7c5dc}
+pre b{color:var(--gr);font-weight:600}
+pre i{color:var(--muted);font-style:normal}
+.cta{text-align:center;border-radius:26px;padding:62px 26px;border:1px solid rgba(139,92,246,.3);background:radial-gradient(600px 300px at 50% 0%,rgba(139,92,246,.22),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:0 40px 90px -50px rgba(139,92,246,.9)}
+.cta h2{margin-bottom:12px}
+.cta p{color:var(--muted);max-width:520px;margin:0 auto 30px;font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13.5px}
+.fx{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.fx a:hover{color:#fff}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.arch{grid-template-columns:1fr;gap:34px}.links{display:none}.stats{grid-template-columns:repeat(2,1fr);gap:26px}.hero{padding:64px 0 40px}section{padding:56px 0}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.btn.sm{margin-left:auto}pre{font-size:11.5px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nv"><a class="logo" href="#"><span class="mark"></span>星穹算力</a><div class="links"><a href="#cap">核心能力</a><a href="#arch">技术架构</a><a href="#start">接入流程</a></div><a class="btn sm" href="#start">控制台</a></div></nav>
+<header class="hero wrap">
+<div class="badge rv"><i></i>新一代边缘智能云 · 全球 12 个算力区已上线</div>
+<h1 class="rv">让每一行代码<br><span class="grad">跑在离用户最近的地方</span></h1>
+<p class="sub rv">星穹算力提供毫秒级边缘推理与智能调度网络。从模型部署到全球流量分发，一条命令完成，为高并发、低延迟业务而生。</p>
+<div class="acts rv"><a class="btn" href="#start">免费开始部署 →</a><a class="btn ghost" href="#arch">查看技术架构</a></div>
+<div class="stats rv">
+<div class="stat"><b>99.99%</b><span>服务可用性 SLA</span></div>
+<div class="stat"><b>38ms</b><span>全球 P99 平均延迟</span></div>
+<div class="stat"><b>12 个</b><span>边缘算力区域</span></div>
+<div class="stat"><b>4.2 亿</b><span>日均请求处理量</span></div>
+</div>
+</header>
+<section id="cap"><div class="wrap">
+<div class="head rv"><div class="eyebrow">Core Capability</div><h2>为极致性能重新设计的云底座</h2><p>不堆砌功能，只解决真实问题：延迟、弹性、安全与可观测性。</p></div>
+<div class="grid">
+<div class="card rv"><div class="ico">⚡</div><h3>边缘推理引擎</h3><p>模型就近加载，冷启动低于 120ms，自动缓存热点权重，让每一次调用都无需等待。</p></div>
+<div class="card rv"><div class="ico">🧭</div><h3>智能流量调度</h3><p>基于实时网络质量与节点负载动态路由，故障秒级切换，用户几乎无感知。</p></div>
+<div class="card rv"><div class="ico">🛡️</div><h3>零信任安全</h3><p>端到端加密、细粒度鉴权与密钥轮换，全链路审计可追溯，符合企业合规要求。</p></div>
+<div class="card rv"><div class="ico">📊</div><h3>实时可观测</h3><p>指标、日志、链路三位一体，异常自动归因，问题定位从小时级压缩到分钟级。</p></div>
+</div>
+</div></section>
+<section id="arch"><div class="wrap arch">
+<div class="rv"><div class="eyebrow">Architecture</div><h2>一条命令，覆盖从构建到上线</h2><p class="sub" style="margin:14px 0 0;text-align:left;max-width:none">无需改造代码，也无需维护集群。声明式配置描述你的服务，星穹负责把它铺满整个网络。</p>
+<ul><li><b>01</b><span>自动构建镜像并校验依赖，产出可复现的制品</span></li><li><b>02</b><span>并行分发至 12 个边缘节点，增量更新只传差异</span></li><li><b>03</b><span>灰度放量 + 实时指标看护，异常自动回滚</span></li></ul></div>
+<div class="term rv"><div class="bar"><span></span><span></span><span></span><em>edge-deploy</em></div><pre><code><b>$</b> xingqiong deploy --region auto
+<b>→</b> 构建镜像 .............. 1.2s
+<b>→</b> 分发至 12 个边缘节点 ...... 0.8s
+<b>→</b> 健康检查通过 ............ 100%
+<b>✓</b> 已上线 https://api.your.app
+<i>P99 延迟 38ms · 缓存命中率 97.4%</i></code></pre></div>
+</div></section>
+<section id="start"><div class="wrap"><div class="cta rv">
+<div class="eyebrow">Get Started</div><h2>五分钟接入，今天就能感受到差别</h2><p>注册即赠 50 万次边缘调用额度，无需信用卡。开发者社区随时答疑。</p>
+<div class="acts" style="margin-top:0"><a class="btn" href="#start">立即创建项目</a><a class="btn ghost" href="#cap">阅读快速入门</a></div>
+</div></div></section>
+<footer><div class="wrap fx"><span>© 2025 星穹算力 · 边缘智能云平台</span><span><a href="#cap">文档</a> · <a href="#arch">状态</a> · <a href="#start">联系我们</a></span></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+</script>
+</body>
+</html>
